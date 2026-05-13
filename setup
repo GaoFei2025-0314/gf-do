@@ -1,0 +1,98 @@
+#!/usr/bin/env bash
+# gf-do setup script
+# Symlinks each skill into ~/.claude/skills/ so Claude Code can discover them.
+# Idempotent: safe to re-run.
+
+set -euo pipefail
+
+# --- Locate this script's directory (works even when called via path) ---
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_NAME="$(basename "$SCRIPT_DIR")"
+CLAUDE_SKILLS_DIR="${HOME}/.claude/skills"
+
+# --- Colors (no-op if not a TTY) ---
+if [ -t 1 ]; then
+  C_GREEN=$'\033[0;32m'
+  C_YELLOW=$'\033[0;33m'
+  C_RED=$'\033[0;31m'
+  C_BLUE=$'\033[0;34m'
+  C_RESET=$'\033[0m'
+else
+  C_GREEN="" C_YELLOW="" C_RED="" C_BLUE="" C_RESET=""
+fi
+
+info()    { echo "${C_BLUE}info${C_RESET}    $*"; }
+ok()      { echo "${C_GREEN}ok${C_RESET}      $*"; }
+warn()    { echo "${C_YELLOW}warn${C_RESET}    $*"; }
+err()     { echo "${C_RED}error${C_RESET}   $*" >&2; }
+
+# --- Sanity checks ---
+if [ ! -d "${SCRIPT_DIR}/skills" ]; then
+  err "skills/ directory not found at ${SCRIPT_DIR}/skills"
+  err "Are you running setup from the gf-do repo root?"
+  exit 1
+fi
+
+info "gf-do setup starting"
+info "  repo: ${SCRIPT_DIR}"
+info "  target: ${CLAUDE_SKILLS_DIR}"
+echo
+
+# --- Ensure ~/.claude/skills exists ---
+mkdir -p "${CLAUDE_SKILLS_DIR}"
+
+# --- Symlink each skill ---
+linked=0
+skipped=0
+relinked=0
+
+for skill_dir in "${SCRIPT_DIR}/skills"/*/; do
+  skill_name="$(basename "${skill_dir%/}")"
+  target="${CLAUDE_SKILLS_DIR}/${skill_name}"
+
+  if [ -L "${target}" ]; then
+    # Already a symlink — check if it points to the right place
+    current="$(readlink "${target}")"
+    if [ "${current}" = "${skill_dir%/}" ]; then
+      ok "  ${skill_name} (already linked)"
+      skipped=$((skipped + 1))
+      continue
+    else
+      warn "  ${skill_name} (was linked to ${current}, relinking)"
+      rm "${target}"
+      ln -s "${skill_dir%/}" "${target}"
+      relinked=$((relinked + 1))
+    fi
+  elif [ -e "${target}" ]; then
+    # Real file/dir at target — refuse to overwrite
+    err "  ${skill_name} exists at ${target} as a non-symlink. Move it aside and re-run."
+    err "         (perhaps you have a manually-installed copy?)"
+    exit 1
+  else
+    ln -s "${skill_dir%/}" "${target}"
+    ok "  ${skill_name} (linked)"
+    linked=$((linked + 1))
+  fi
+done
+
+echo
+info "Summary: ${linked} newly linked, ${relinked} relinked, ${skipped} already up-to-date"
+
+# --- Next steps reminder ---
+cat <<EOF
+
+${C_GREEN}gf-do installed.${C_RESET}
+
+Next steps:
+  1. Open your project's CLAUDE.md and paste the snippet from:
+     ${SCRIPT_DIR}/CLAUDE.md.snippet
+  2. Restart Claude Code (or open a new session) so skills are discovered.
+  3. Try it: ask Claude "build me a small feature" and watch /do-spec
+     trigger automatically.
+
+To uninstall:
+  Remove the symlinks under ${CLAUDE_SKILLS_DIR}/ that start with do-
+  (and using-do). The repo at ${SCRIPT_DIR} can be deleted separately.
+
+Docs: ${SCRIPT_DIR}/README.md
+EOF

@@ -1,0 +1,28 @@
+# Add this section to your project's CLAUDE.md
+
+## gf-do
+
+This project uses gf-do (the "Do" methodology) — a product-development workflow framework. Use the Skill tool to invoke skills below; do not Read skill files directly.
+
+**Available skills (in sprint order):**
+- `/do-spec` — Spec the feature. 6 forcing questions, one at a time. Output: `docs/do/specs/`
+- `/do-plan` — CEO + eng + design review on the spec, then atomic task decomposition with RED/GREEN/REFACTOR markers. Output: `docs/do/plans/`
+- `/do-build` — Implement plan task-by-task via fresh subagents + TDD Iron Law + two-stage review. Worktree-isolated.
+- `/do-review` — Full-implementation review across correctness, security, design, DX. Severity-tagged. Auto-fix CRITICAL/MAJOR. Output: `docs/do/reviews/`
+- `/do-ship` — Verification gate → real-browser QA → coverage audit → docs sync → PR → merge → deploy → canary watch (15 min).
+- `/do-retro` — After ship, capture surprises. Weekly retro. Promote recurring patterns to project-local skills.
+
+**Cross-cutting:**
+- `/do-investigate` — Bug → trace data flow → 3 hypotheses max → freeze module under investigation
+- `/do-codex` — Cross-model second opinion on a diff (Codex CLI)
+- `/do-careful` / `/do-freeze` / `/do-guard` — Safety guardrails
+- `/do-design-shotgun` / `/do-design-html` — UI exploration → production HTML
+
+**Iron Laws (cannot be rationalized away):**
+1. No production code before its test was watched failing.
+2. No bug fix before `/do-investigate` runs.
+3. No `/do-ship` without verification gate passing.
+
+**Routing**: when the user asks to build something, run `/do-spec` first unless a spec already exists. When asked to fix a bug, run `/do-investigate` first. When in doubt, invoke the skill — invocation is cheap.
+
+**Project-specific overrides**: <add your overrides here — e.g., "skip TDD on prototype branches", "use Vitest, not Jest", "deploy command is `flyctl deploy`">
