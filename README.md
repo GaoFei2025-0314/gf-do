@@ -1,5 +1,7 @@
 # gf-do
 
+English | [简体中文](README.zh-CN.md)
+
 > A product-development workflow framework for Claude Code that fuses **gstack** (role-based judgment) with **Superpowers** (TDD discipline + subagent execution).
 >
 > Authored by 高飞. The repo carries the `gf-` author tag; daily commands are just `/do-*`.
