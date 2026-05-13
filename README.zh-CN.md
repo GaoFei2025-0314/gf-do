@@ -56,8 +56,7 @@ SPEC ──→ PLAN ──→ BUILD ──→ REVIEW ──→ SHIP ──→ RE
 ## 安装
 
 ```bash
-# 对外分享前，把 <your-github-username> 换成你的 GitHub 用户名
-git clone --depth 1 https://github.com/<your-github-username>/gf-do.git ~/.claude/skills/gf-do
+git clone --depth 1 https://github.com/GaoFei2025-0314/gf-do.git ~/.claude/skills/gf-do
 cd ~/.claude/skills/gf-do && ./setup
 ```
 

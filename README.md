@@ -56,8 +56,7 @@ If a skill says "skip the Iron Law just this once" — that's the rationalizatio
 ## Install
 
 ```bash
-# Replace <your-github-username> with your actual handle before sharing
-git clone --depth 1 https://github.com/<your-github-username>/gf-do.git ~/.claude/skills/gf-do
+git clone --depth 1 https://github.com/GaoFei2025-0314/gf-do.git ~/.claude/skills/gf-do
 cd ~/.claude/skills/gf-do && ./setup
 ```
 
