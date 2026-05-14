@@ -55,6 +55,18 @@ SPEC ──→ PLAN ──→ BUILD ──→ REVIEW ──→ SHIP ──→ RE
 
 ## 安装
 
+把 gf-do 作为 Claude Code plugin 安装：
+
+```text
+/plugin marketplace add GaoFei2025-0314/gf-do
+/plugin install gf-do@gf-do-marketplace
+/reload-plugins
+```
+
+Plugin 命令会带命名空间，例如 `/gf-do:do-spec` 和 `/gf-do:do-build`。
+
+如果你更想用 `/do-spec` 这种短命令，可以改用 standalone user skills 安装：
+
 ```bash
 git clone --depth 1 https://github.com/GaoFei2025-0314/gf-do.git ~/.claude/skills/gf-do
 cd ~/.claude/skills/gf-do && ./setup

@@ -1,0 +1,15 @@
+{
+  "name": "gf-do-marketplace",
+  "owner": {
+    "name": "GaoFei2025-0314"
+  },
+  "plugins": [
+    {
+      "name": "gf-do",
+      "source": {
+        "source": "github",
+        "repo": "GaoFei2025-0314/gf-do"
+      }
+    }
+  ]
+}

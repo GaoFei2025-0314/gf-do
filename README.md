@@ -55,6 +55,18 @@ If a skill says "skip the Iron Law just this once" — that's the rationalizatio
 
 ## Install
 
+Install gf-do as a Claude Code plugin:
+
+```text
+/plugin marketplace add GaoFei2025-0314/gf-do
+/plugin install gf-do@gf-do-marketplace
+/reload-plugins
+```
+
+Plugin commands are namespaced, for example `/gf-do:do-spec` and `/gf-do:do-build`.
+
+If you prefer short commands like `/do-spec`, install gf-do as standalone user skills instead:
+
 ```bash
 git clone --depth 1 https://github.com/GaoFei2025-0314/gf-do.git ~/.claude/skills/gf-do
 cd ~/.claude/skills/gf-do && ./setup
