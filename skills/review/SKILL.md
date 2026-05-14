@@ -76,7 +76,7 @@ Re-rate the four dimensions from `/do-plan` step 3:
 - Interaction clarity
 - Restraint
 
-Take a screenshot of each changed surface using `/do-qa`'s browser. Compare against the plan's design intent. Flag any dimension that dropped below 7.
+Take a screenshot of each changed surface using the project's browser or E2E tooling. Compare against the plan's design intent. Flag any dimension that dropped below 7.
 
 AI slop scan:
 - Default gradients (purple-to-pink, blue-to-cyan) without earned reason → flag

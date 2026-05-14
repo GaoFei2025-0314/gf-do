@@ -55,6 +55,18 @@ Every Do skill is built from specific elements of gstack and/or Superpowers. Thi
 | TodoWrite per-task discipline (no batch completion) | Superpowers + gstack model-overlays |
 | Rationalization rebuttals ("it's a one-line change", etc.) | Superpowers `test-driven-development` |
 | Fallback for subagent-less harnesses | Superpowers `executing-plans` |
+| TDD sub-skill handoff | Superpowers `test-driven-development` |
+
+### `do-build-tdd`
+
+| Element | Source |
+|---|---|
+| RED/GREEN/REFACTOR loop | Superpowers `test-driven-development` |
+| Test must fail for the expected reason before implementation | Superpowers `test-driven-development` |
+| Minimal code in GREEN phase | Superpowers `test-driven-development` |
+| Refactor only after green | Superpowers `test-driven-development` |
+| Verification checklist for tested behavior and clean output | Superpowers `test-driven-development` |
+| Delete/revert code written before tests | Superpowers `test-driven-development` |
 
 ### `do-review`
 
@@ -93,6 +105,78 @@ Every Do skill is built from specific elements of gstack and/or Superpowers. Thi
 | New skills must fire in production before counted as "done" | Superpowers `writing-skills` (the RED/GREEN/REFACTOR for documentation principle) |
 | `.do/learnings.md` as agent-readable memory | gstack `/learn` |
 
+### `do-investigate`
+
+| Element | Source |
+|---|---|
+| Iron Law 2: no fixes without root-cause investigation | gstack `/investigate` |
+| Evidence → hypothesis → verification loop | gstack `/investigate` |
+| Three failed hypotheses/fixes cap | gstack `/investigate` |
+| Data/control-flow tracing before edits | gstack `/investigate` |
+| Regression requirement after confirmed fix | gstack `/investigate` + Superpowers TDD discipline |
+
+### `do-debug-systematic`
+
+| Element | Source |
+|---|---|
+| Four phases: investigation, pattern analysis, hypothesis/testing, implementation | Superpowers `systematic-debugging` |
+| Complete each phase before moving to the next | Superpowers `systematic-debugging` |
+| Reproduction before fix | Superpowers `systematic-debugging` |
+| Single root-cause fix; no bundled refactors | Superpowers `systematic-debugging` |
+
+### `do-careful`
+
+| Element | Source |
+|---|---|
+| Destructive command warning mode | gstack `/careful` |
+| Warn, don't silently block; human can override | gstack `/careful` |
+| Dangerous command families list | gstack `/careful` |
+| Generated/cache directory exceptions | gstack `/careful` |
+
+### `do-freeze`
+
+| Element | Source |
+|---|---|
+| One file/directory edit boundary | gstack `/freeze` |
+| Reads/searches allowed outside boundary; writes blocked | gstack `/freeze` |
+| Trailing-slash directory normalization to avoid prefix collisions | gstack `/freeze` |
+| Not a security boundary caveat | gstack `/freeze` |
+
+### `do-guard`
+
+| Element | Source |
+|---|---|
+| Combined careful + freeze behavior | gstack `/guard` |
+| Ask for edit boundary before guarded work | gstack `/guard` |
+| Warn before destructive commands and block out-of-boundary writes | gstack `/guard` |
+
+### `do-codex`
+
+| Element | Source |
+|---|---|
+| Cross-model second opinion | gstack `/codex` |
+| Review / challenge / consult modes | gstack `/codex` |
+| Filesystem boundary in prompt | gstack `/codex` |
+| Synthesize Codex findings instead of accepting blindly | Do convention adapted from gstack review flow |
+
+### `do-design-shotgun`
+
+| Element | Source |
+|---|---|
+| Multiple distinct UI variants before choosing direction | gstack `/design-shotgun` |
+| Side-by-side comparison and structured feedback | gstack `/design-shotgun` |
+| Iterate until approved, then hand off to HTML production | gstack `/design-shotgun` + `/design-html` |
+
+### `do-design-html`
+
+| Element | Source |
+|---|---|
+| Production HTML/CSS from approved visual source | gstack `/design-html` |
+| Fidelity over clever code | gstack `/design-html` |
+| Responsive reflow and dynamic content requirements | gstack `/design-html` |
+| Framework/style-system detection before implementation | gstack `/design-html` |
+| Browser verification requirement | gstack `/design-html` + Do frontend verification rule |
+
 ## Skills deliberately not adopted from upstream
 
 These exist in gstack or Superpowers but were NOT pulled into Do — usually because they overlap with another adopted skill, or solve a problem Do handles differently:
@@ -102,8 +186,8 @@ These exist in gstack or Superpowers but were NOT pulled into Do — usually bec
 | gstack `/office-hours` (as separate skill) | Folded into `do-spec` |
 | gstack `/autoplan` (as separate skill) | Folded into `do-plan` |
 | gstack `/plan-tune` | Marginal value once `do-plan` is rigorous |
-| gstack `/design-consultation` | Optional companion, kept as `/do-design-consultation` for design-system-from-scratch work but not in main loop |
-| gstack `/benchmark` | Specialized tool, kept available as `/do-benchmark` but not in main loop |
+| gstack `/design-consultation` | Not adopted yet; design-system-from-scratch consultation is outside the current plugin scope |
+| gstack `/benchmark` | Not adopted yet; benchmarking is specialized and outside the current plugin scope |
 | gstack `/document-release` (as separate skill) | Folded into `do-ship` step 4 |
 | Superpowers `executing-plans` | Folded into `do-build` as the subagent-less fallback |
 | Superpowers `finishing-a-development-branch` | Folded into `do-ship` step 9 |

@@ -65,15 +65,14 @@ For each task in order:
 - The full text of THIS task only (RED + GREEN + REFACTOR sections)
 - One paragraph of context about what other tasks have produced so far
 - The relevant file paths
-- Instruction to follow `do-tdd` (the TDD sub-skill, see below)
+- Instruction to follow `do-build-tdd` (the TDD sub-skill, see below)
 
-The implementer subagent must:
-1. Write the failing test (RED).
-2. Run it. Watch it fail with the expected error message.
-3. Write minimal code (GREEN).
-4. Run all tests. Confirm green.
-5. Refactor only if needed. Confirm still green.
-6. Commit with message `<task-id>: <task-name>`.
+The implementer subagent must invoke `do-build-tdd` for this task and report:
+1. Failing test command and expected failure.
+2. Minimal implementation summary.
+3. Green verification command.
+4. Refactor summary, if any.
+5. Commit message `<task-id>: <task-name>`.
 
 If the implementer asks questions, answer with the minimum context needed and redispatch. Don't dump the whole plan back at it.
 
@@ -105,10 +104,8 @@ Critical/major issues → send back to implementer.
 
 Before marking the task done, verify:
 
-- [ ] Test was written first (check commit order or implementer's report)
-- [ ] Test was watched failing with the expected error (not just any error)
-- [ ] Minimal code was written — nothing beyond what the test requires
-- [ ] All tests still green
+- [ ] Implementer reported the `do-build-tdd` done condition.
+- [ ] The failure, implementation, green verification, and refactor summary are present.
 - [ ] One task = one cycle. No extra refactoring of unrelated code.
 
 If any box is unchecked, the task is not done. The implementer either fixes it or you redispatch.
@@ -123,16 +120,9 @@ Tell the user: *"Build complete. <N> tasks shipped across <M> commits. Run `/do-
 
 Do NOT invoke `/do-review` automatically.
 
-## When TDD makes you angry
+## TDD discipline
 
-You will be tempted to skip TDD. The rationalizations:
-
-- *"It's a one-line change."* → One-line test. Two minutes.
-- *"The test is obvious."* → Then writing it is trivial.
-- *"I already wrote it without a test."* → Delete it. Start over. The Iron Law is non-negotiable.
-- *"There's no clean way to test this."* → That's a design signal. The code is too coupled. Use dependency injection. Simplify the interface.
-
-If you find yourself arguing with the Iron Law, stop. Ask the human partner. They might override (CLAUDE.md says no TDD on this project, fine). But you don't override on your own.
+`do-build` orchestrates tasks; `do-build-tdd` owns the RED/GREEN/REFACTOR details. If the implementer skipped that sub-skill or wrote production code first, the task is not done.
 
 ## Subagent context budget
 

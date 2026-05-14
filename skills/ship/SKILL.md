@@ -9,7 +9,7 @@ This is the only skill that touches production. It also runs the verification ga
 
 ## Iron Law (re-stated)
 
-**No ship without verification.** Every plan checkbox must be marked done. Every test must be green. `/do-qa` must have passed. If any of those is missing, ship aborts.
+**No ship without verification.** Every plan checkbox must be marked done. Every test must be green. The built-in QA verification step must have passed. If any of those is missing, ship aborts.
 
 ## Flow
 
@@ -107,7 +107,7 @@ Merge strategy: squash-merge if WIP commits are messy; merge-commit if every tas
 
 ## Step 7 — Deploy
 
-If the project has `/do-deploy` configured (deploy command, prod URL, health check endpoint), run it. Otherwise STOP and prompt the user for manual deploy.
+If the project has an explicit deploy configuration in `CLAUDE.md` or `docs/do/deploy.md` (deploy command, prod URL, health check endpoint), run it. Otherwise STOP and prompt the user for manual deploy.
 
 Verify deploy succeeded:
 - Health check returns 200

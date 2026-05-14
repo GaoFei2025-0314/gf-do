@@ -12,11 +12,13 @@ This project uses gf-do (the "Do" methodology) — a product-development workflo
 - `/do-ship` — Verification gate → real-browser QA → coverage audit → docs sync → PR → merge → deploy → canary watch (15 min).
 - `/do-retro` — After ship, capture surprises. Weekly retro. Promote recurring patterns to project-local skills.
 
-**Cross-cutting:**
+**Cross-phase support:**
 - `/do-investigate` — Bug → trace data flow → 3 hypotheses max → freeze module under investigation
 - `/do-codex` — Cross-model second opinion on a diff (Codex CLI)
 - `/do-careful` / `/do-freeze` / `/do-guard` — Safety guardrails
 - `/do-design-shotgun` / `/do-design-html` — UI exploration → production HTML
+- `/do-debug-systematic` — Four-phase root-cause pass after investigation stalls
+- `/do-build-tdd` — RED/GREEN/REFACTOR sub-skill used by `/do-build`
 
 **Iron Laws (cannot be rationalized away):**
 1. No production code before its test was watched failing.

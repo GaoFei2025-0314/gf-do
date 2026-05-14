@@ -11,8 +11,6 @@
 
 <p align="center">
   <img alt="Claude Code Plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-6E56CF?style=flat-square" />
-  <img alt="Version 0.1.0" src="https://img.shields.io/badge/version-0.1.0-blue?style=flat-square" />
-  <img alt="Skills 7" src="https://img.shields.io/badge/skills-7-0A7EA4?style=flat-square" />
   <img alt="License MIT" src="https://img.shields.io/badge/license-MIT-green?style=flat-square" />
 </p>
 
@@ -82,7 +80,9 @@ Then add the gf-do section to your project's `CLAUDE.md` (see `CLAUDE.md.snippet
 | SHIP | `/do-ship` | gstack `/ship` `/qa` `/land-and-deploy` × Superpowers `verification-before-completion` | Real-browser QA, coverage audit, PR, deploy, canary watch |
 | RETRO | `/do-retro` | gstack `/learn` `/retro` × Superpowers `writing-skills` | Capture project patterns and promote repeated ones into new skills |
 
-### Cross-cutting commands
+### Cross-phase support commands
+
+These commands are available alongside the six-phase loop and can be used whenever their trigger appears. Plugin installs use namespaced commands, for example `/gf-do:do-investigate`; standalone installs use `/do-investigate`.
 
 | Command | Origin | Purpose |
 |---|---|---|
@@ -92,13 +92,20 @@ Then add the gf-do section to your project's `CLAUDE.md` (see `CLAUDE.md.snippet
 | `/do-codex` | gstack | Independent review from a different model |
 | `/do-design-shotgun` `/do-design-html` | gstack | UI exploration to production HTML pipeline |
 
+### Bootstrap and internal skills
+
+| Skill | Purpose |
+|---|---|
+| `using-do` | Loads Do routing, Iron Laws, and skill-selection rules at session start |
+| `/do-build-tdd` | Internal RED/GREEN/REFACTOR discipline used by `/do-build` |
+
 ## Iron Laws
 
 Three rules that cannot be rationalized away:
 
 1. **No code before failing test.** If production code was written before its test was watched failing, the code is deleted. No exceptions. Applies to every BUILD task.
 2. **No fix before investigation.** If a bug is reported, `/do-investigate` runs before any code change. Stops after three failed hypothesis fixes and asks the human.
-3. **No ship without verification.** `/do-ship` cannot run until every plan checkbox is verified green and `/do-qa` passes.
+3. **No ship without verification.** `/do-ship` cannot run until every plan checkbox is verified green and its QA verification step passes.
 
 If a skill says "skip the Iron Law just this once" — that's the rationalization signal. Start over.
 

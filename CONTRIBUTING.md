@@ -10,8 +10,7 @@ internally consistent.
   contradiction with another skill.
 - **Clarifications** that reduce agent confusion — better triggering
   description, tighter anti-pattern list.
-- **New cross-cutting skills** listed in CHANGELOG's "Known limitations"
-  but not yet written (`/do-investigate`, `/do-codex`, etc.).
+- **New support skills** that extend the Do model without adding a new sprint phase.
 - **Documentation** improvements (README, PROVENANCE, CONTRIBUTING).
 - **Setup script** improvements (Windows support, error handling).
 

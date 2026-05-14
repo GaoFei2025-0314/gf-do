@@ -11,8 +11,6 @@
 
 <p align="center">
   <img alt="Claude Code Plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-6E56CF?style=flat-square" />
-  <img alt="Version 0.1.0" src="https://img.shields.io/badge/version-0.1.0-blue?style=flat-square" />
-  <img alt="Skills 7" src="https://img.shields.io/badge/skills-7-0A7EA4?style=flat-square" />
   <img alt="License MIT" src="https://img.shields.io/badge/license-MIT-green?style=flat-square" />
 </p>
 
@@ -82,7 +80,9 @@ cd ~/.claude/skills/gf-do && ./setup
 | SHIP | `/do-ship` | gstack `/ship` `/qa` `/land-and-deploy` × Superpowers `verification-before-completion` | 真浏览器 QA、覆盖率审计、PR、部署、canary watch |
 | RETRO | `/do-retro` | gstack `/learn` `/retro` × Superpowers `writing-skills` | 沉淀项目模式，把重复出现的模式升级成新 skill |
 
-### 横切命令
+### 跨阶段辅助命令
+
+这些命令独立于六阶段主流程，遇到对应场景时随时可以用。Plugin 安装使用带命名空间的命令，例如 `/gf-do:do-investigate`；standalone 安装使用 `/do-investigate`。
 
 | 命令 | 来源 | 用途 |
 |---|---|---|
@@ -92,13 +92,20 @@ cd ~/.claude/skills/gf-do && ./setup
 | `/do-codex` | gstack | 使用另一个模型做独立 review |
 | `/do-design-shotgun` `/do-design-html` | gstack | UI 探索到生产 HTML 的流水线 |
 
+### 启动和内部 skills
+
+| Skill | 用途 |
+|---|---|
+| `using-do` | 会话开始时加载 Do 路由、Iron Laws 和 skill 选择规则 |
+| `/do-build-tdd` | `/do-build` 内部使用的 RED/GREEN/REFACTOR 纪律 |
+
 ## Iron Laws
 
 三条不能被合理化绕过的规则：
 
 1. **没有失败测试，就不能写代码。** 如果生产代码是在看到对应测试失败之前写出来的，这段代码必须删除。没有例外。适用于每个 BUILD 任务。
 2. **没有调查，就不能修 bug。** 如果有人报 bug，必须先跑 `/do-investigate`，再做代码改动。连续 3 次假设修复失败后停止，并询问人类。
-3. **没有验证，就不能 ship。** 只有所有 plan checkbox 都验证为绿色，并且 `/do-qa` 通过后，`/do-ship` 才能继续。
+3. **没有验证，就不能 ship。** 只有所有 plan checkbox 都验证为绿色，并且 `/do-ship` 内置的 QA 验证步骤通过后，`/do-ship` 才能继续。
 
 如果某个 skill 说“这次可以先跳过 Iron Law”——这就是在合理化。重来。
 

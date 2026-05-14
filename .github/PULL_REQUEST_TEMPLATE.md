@@ -6,7 +6,7 @@
 
 - [ ] Bug fix
 - [ ] Skill clarification
-- [ ] New cross-cutting skill (was in CHANGELOG "Known limitations")
+- [ ] New support skill
 - [ ] Setup script / tooling
 - [ ] Documentation only
 

@@ -36,7 +36,7 @@ digraph do_routing {
 
 1. **No code before failing test.** If you wrote production code before watching its test fail, delete the code. Start the task over.
 2. **No fix before investigation.** Bug report → `/do-investigate` first. After 3 failed hypotheses, stop and ask the human.
-3. **No ship without verification.** `/do-ship` requires every plan checkbox marked done and `/do-qa` green.
+3. **No ship without verification.** `/do-ship` requires every plan checkbox marked done and its QA verification step green.
 
 ## Override hierarchy
 
