@@ -81,4 +81,4 @@ Do NOT invoke `/do-plan` automatically. The user might want to sleep on the spec
 
 ## Conflict with default behavior
 
-If the user says "just write the code" before a spec exists — push back once: *"Do wants a spec first because changes without a spec cost more to undo. 5 minutes now saves an afternoon later. Override?"* If they say yes, skip THINK and go to PLAN. The user is in control.
+If the user says "just write the code" before a spec exists — push back once: *"Do wants a spec first because changes without a spec cost more to undo. 5 minutes now saves an afternoon later. Override?"* If they say yes, skip SPEC and go to PLAN. The user is in control.

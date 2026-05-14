@@ -47,7 +47,7 @@ Run on demand (e.g., Friday afternoon). Computes from `git log`, `.do/learnings.
 
 - **Shipped this week**: features merged + LOC delta + PR count
 - **Test health**: did suite size grow? did test runtime drift? any flaky tests?
-- **Time per phase**: avg minutes in THINK / PLAN / BUILD / REVIEW / SHIP — where's the bottleneck?
+- **Time per phase**: avg minutes in SPEC / PLAN / BUILD / REVIEW / SHIP / RETRO — where's the bottleneck?
 - **Iron Law violations**: count of times TDD was overridden (per CLAUDE.md log)
 - **Recurring surprises**: patterns appearing 2+ times in `.do/learnings.md`
 - **Growth opportunity**: one suggestion for the next week — what to invest in
@@ -75,7 +75,7 @@ This is Superpowers' writing-skills discipline. The skill is not "done" until it
 
 ## What lives where
 
-- `.do/learnings.md` — per-project, append-only, lightweight. Read by THINK and PLAN.
+- `.do/learnings.md` — per-project, append-only, lightweight. Read by SPEC and PLAN.
 - `docs/do/retros/` — per-week summaries. Read by humans.
 - `.claude/skills/` — promoted skills. Read by the agent automatically.
 - `~/.do/global-learnings.md` (optional) — cross-project lessons you want everywhere.

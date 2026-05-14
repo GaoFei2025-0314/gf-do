@@ -1,6 +1,6 @@
 ---
 name: using-do
-description: Use when starting any conversation in a project that has Do installed. Establishes skill routing, Iron Laws, and the THINK→PLAN→BUILD→REVIEW→SHIP→LEARN sprint. Loads automatically at session start; never skipped.
+description: Use when starting any conversation in a project that has Do installed. Establishes skill routing, Iron Laws, and the SPEC→PLAN→BUILD→REVIEW→SHIP→RETRO sprint. Loads automatically at session start; never skipped.
 ---
 
 # Using Do

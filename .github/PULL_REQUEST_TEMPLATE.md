@@ -26,4 +26,4 @@
 ## Iron Law compatibility
 
 - [ ] This change does not weaken any of the three Iron Laws
-- [ ] (If it does — explain why in the description and tag @maintainers)
+- [ ] (If it does — explain why in the description and tag @GaoFei2025-0314)

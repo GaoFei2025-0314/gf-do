@@ -28,11 +28,11 @@ gf-do 不是“又一个 skill 包”。它是对两个生产级框架的刻意�
 
 ```mermaid
 flowchart LR
-  SPEC["SPEC<br/>定义问题"] --> PLAN["PLAN<br/>安全拆解"]
-  PLAN --> BUILD["BUILD<br/>TDD + subagents"]
-  BUILD --> REVIEW["REVIEW<br/>质量门禁"]
-  REVIEW --> SHIP["SHIP<br/>验证 + 发布"]
-  SHIP --> RETRO["RETRO<br/>沉淀经验"]
+  SPEC["SPEC — 定义问题"] --> PLAN["PLAN — 安全拆解"]
+  PLAN --> BUILD["BUILD — TDD + subagents"]
+  BUILD --> REVIEW["REVIEW — 质量门禁"]
+  REVIEW --> SHIP["SHIP — 验证 + 发布"]
+  SHIP --> RETRO["RETRO — 沉淀经验"]
   RETRO -. memory loop .-> SPEC
 ```
 

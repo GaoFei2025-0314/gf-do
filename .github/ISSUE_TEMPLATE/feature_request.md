@@ -16,7 +16,7 @@ not "users might want X">
 
 ## Which phase
 
-<THINK / PLAN / BUILD / REVIEW / SHIP / LEARN / cross-cutting>
+<SPEC / PLAN / BUILD / REVIEW / SHIP / RETRO / cross-phase support>
 
 ## Upstream precedent
 

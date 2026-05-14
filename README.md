@@ -28,11 +28,11 @@ gf-do is not "yet another skill pack". It's a deliberate synthesis of two produc
 
 ```mermaid
 flowchart LR
-  SPEC["SPEC<br/>shape the work"] --> PLAN["PLAN<br/>decompose safely"]
-  PLAN --> BUILD["BUILD<br/>TDD + subagents"]
-  BUILD --> REVIEW["REVIEW<br/>quality gate"]
-  REVIEW --> SHIP["SHIP<br/>verify + release"]
-  SHIP --> RETRO["RETRO<br/>capture learning"]
+  SPEC["SPEC — shape the work"] --> PLAN["PLAN — decompose safely"]
+  PLAN --> BUILD["BUILD — TDD + subagents"]
+  BUILD --> REVIEW["REVIEW — quality gate"]
+  REVIEW --> SHIP["SHIP — verify + release"]
+  SHIP --> RETRO["RETRO — capture learning"]
   RETRO -. memory loop .-> SPEC
 ```
 
